@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.*;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -98,7 +99,6 @@ public class NumberTriangle {
             return this.right.retrieve(rest);
         }
     }
-
     /** Read in the NumberTriangle structure from a file.
      *
      * You may assume that it is a valid format with a height of at least 1,
@@ -115,28 +115,33 @@ public class NumberTriangle {
         // are more convenient to work with when reading the file contents.
         InputStream inputStream = NumberTriangle.class.getClassLoader().getResourceAsStream(fname);
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
-
-
-        // TODO define any variables that you want to use to store things
+        List<List<NumberTriangle>> levels = new ArrayList<>();
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
-        NumberTriangle top = null;
-
         String line = br.readLine();
         while (line != null) {
-
-            // remove when done; this line is included so running starter code prints the contents of the file
-            System.out.println(line);
-
-            // TODO process the line
-
+                String[] parts = line.trim().split("\\s+");
+                List<NumberTriangle> row = new ArrayList<>();
+                for (String p : parts) {
+                    row.add(new NumberTriangle(Integer.parseInt(p)));
+                }
+                levels.add(row);
             //read the next line
-            line = br.readLine();
-        }
+            line = br.readLine();}
+
         br.close();
-        return top;
+        for (int i = 0; i<levels.size()-1; i++){
+            List<NumberTriangle> cur = levels.get(i);
+            List<NumberTriangle> next = levels.get(i+1);
+            for (int j = 0; j<cur.size(); j++){
+                cur.get(j).setLeft(next.get(j));
+                cur.get(j).setRight(next.get(j+1));
+            }
+        }
+        return levels.get(0).get(0);
     }
+
 
     public static void main(String[] args) throws IOException {
 
